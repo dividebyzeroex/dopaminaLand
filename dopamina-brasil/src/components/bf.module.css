@@ -346,3 +346,14 @@
 .similar { margin: 28px 0 8px; }
 .similar h2 { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
 
+
+
+/* ── Perguntas frequentes (metodologia) ── */
+.faq { margin: 0 0 70px; max-width: 760px; }
+.faqItem { border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); padding: 18px 0; }
+.faqItem:last-child { border-bottom: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); }
+.faqItem summary { cursor: pointer; font-size: 16px; font-weight: 550; letter-spacing: -.3px; line-height: 1.5; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+.faqItem summary::-webkit-details-marker { display: none; }
+.faqItem summary::after { content: "+"; color: var(--muted); font-weight: 400; flex-shrink: 0; }
+.faqItem[open] summary::after { content: "−"; }
+.faqItem p { margin-top: 12px; font-size: 14px; line-height: 1.8; color: var(--muted); max-width: 640px; }

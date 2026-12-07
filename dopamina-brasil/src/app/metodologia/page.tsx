@@ -3,6 +3,7 @@ import studio from "@/components/studio.module.css";
 import SiteHeader from "@/components/price/SiteHeader";
 import SiteFooter from "@/components/price/SiteFooter";
 import Methodology from "@/components/price/Methodology";
+import { faqGraph, jsonLdString, METHODOLOGY_FAQ, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Como julgamos cada preço",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 
 export default function MethodologyPage() {
   return <main className={studio.shell}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqGraph(METHODOLOGY_FAQ, `${SITE_URL}/metodologia`)) }} />
     <div className={studio.wrap}>
       <SiteHeader />
       <Methodology />

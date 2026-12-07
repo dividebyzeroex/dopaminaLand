@@ -1,4 +1,5 @@
 import { Suspense, type CSSProperties } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import studio from "@/components/studio.module.css";
@@ -14,8 +15,14 @@ import ThermometerGrid from "@/components/price/ThermometerGrid";
 import { ThermometerSkeleton } from "@/components/price/Thermometer";
 import { getThermometer, sortMaquiadoFirst, thermometerSourceNote } from "@/lib/featured";
 import { activeEvent, eventLabel, EVERGREEN, type EventId } from "@/lib/events";
+import { jsonLdString, siteGraph } from "@/lib/seo";
 
 export const revalidate = 1800;
+
+// A home é a página canônica da marca: descreve o site e declara a busca interna.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 async function Example({ eventId, eventName }: { eventId: EventId | null; eventName?: string }) {
   const items = await getThermometer(eventId).catch(() => []);
@@ -42,6 +49,7 @@ export default function HomePage() {
   const copy = event?.copy ?? EVERGREEN;
   const eventHref = event ? `/datas/${event.slug}` : "/datas";
   return <main className={studio.shell} style={{ "--accent": event?.accent ?? EVERGREEN.accent } as CSSProperties}>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(siteGraph()) }} />
     <div className={studio.wrap}>
       <SiteHeader />
 

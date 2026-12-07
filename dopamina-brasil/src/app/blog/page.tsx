@@ -1,24 +1,31 @@
 import Link from 'next/link';
 import blogData from '@/data/blog-posts.json';
 import type { Metadata } from 'next';
+import studio from '@/components/studio.module.css';
+import SiteHeader from '@/components/price/SiteHeader';
+import SiteFooter from '@/components/price/SiteFooter';
 
 export const metadata: Metadata = {
-  title: 'Blog — Dopamina Brasil | Neurociência do Consumo',
-  description: 'Artigos sobre dopamina, psicologia do consumo e como hackear seu cérebro para comprar menos e viver melhor.',
+  title: 'Guias: como saber se um desconto é real',
+  description: 'Guias práticos do Dopamina para conferir se um desconto é real: histórico de preços, preço típico, desconto maquiado e como comparar lojas.',
+  alternates: { canonical: '/blog' },
 };
 
 export default function BlogPage() {
   return (
+    <main className={studio.shell}>
+    <div className={studio.wrap}>
+    <SiteHeader />
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <div className="text-center mb-12">
         <span className="inline-flex items-center gap-2 rounded-full border border-neon/30 bg-neon/10 px-4 py-1.5 text-xs font-black uppercase tracking-wider text-neon mb-4">
-          📖 Neurociência do Consumo
+          🔎 Guias de preço
         </span>
         <h1 className="font-[var(--font-display)] text-4xl sm:text-5xl font-black text-foreground">
-          Blog <span className="gradient-text">Dopamina</span>
+          Guias do <span className="gradient-text">Dopamina</span>
         </h1>
         <p className="mt-3 text-base text-muted max-w-lg mx-auto">
-          Artigos sobre como seu cérebro funciona quando você compra coisas — e como hackear isso.
+          Como saber se um desconto é real, o que é preço típico e como comparar lojas antes de comprar.
         </p>
       </div>
 
@@ -54,5 +61,8 @@ export default function BlogPage() {
         ))}
       </div>
     </div>
+    <SiteFooter />
+    </div>
+    </main>
   );
 }
