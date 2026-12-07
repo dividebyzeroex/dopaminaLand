@@ -55,7 +55,7 @@ export default function HomePage() {
 
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <Link href={eventHref} className={styles.pill}><span className={styles.pillDot} aria-hidden="true" />{live ? eventLabel(live) : "Histórico de preços · veredito honesto"}</Link>
+          <Link href={eventHref} className={styles.pill}><span className={styles.pillDot} aria-hidden="true" />{live ? eventLabel(live) : "Buscador de preços · histórico · veredito honesto"}</Link>
           <h1 className={styles.title}>{copy.title} <span>{copy.titleSoft}</span></h1>
           <p className={styles.lead}>{copy.lead}</p>
           <div id="busca"><SearchBox placeholder="Ex.: PlayStation 5 Slim ou link da loja" suggestions={event?.suggestions ?? EVERGREEN.suggestions} /></div>

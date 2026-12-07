@@ -111,7 +111,7 @@ export const EVENTS: CommerceEvent[] = [
     dateOf: y => addDays(nthWeekday(y, 11, 4, 4), 1), lead: 30, tail: 3, accent: "#e0452b",
     copy: {
       title: "Desconto de verdade", titleSoft: "ou maquiagem?",
-      lead: "Cole o link ou digite o produto. Mostramos quanto ele costuma custar, se subiu antes de “cair” e onde está mais barato agora.",
+      lead: "Busque o produto ou cole o link da loja. Comparamos o preço entre as lojas, mostramos quanto ele costuma custar e se subiu antes de “cair”.",
       thermometerTitle: "Os mais buscados, com veredito.", verdictLabel: "Veredito Black Friday",
     },
     giftQueries: [], suggestions: ["iPhone 16", "PlayStation 5", "Air Fryer", "Kindle"],
@@ -181,7 +181,7 @@ export function eventLabel(o: EventOccurrence): string {
 export const EVERGREEN = {
   title: "Está barato mesmo?",
   titleSoft: "A gente checa o histórico.",
-  lead: "Cole o link ou digite o produto. Mostramos quanto ele costuma custar, se subiu antes de “cair” e onde está mais barato agora.",
+  lead: "Busque o produto ou cole o link da loja. Comparamos o preço entre as lojas, mostramos quanto ele costuma custar e se subiu antes de “cair”.",
   thermometerTitle: "Os mais buscados, com veredito.",
   verdictLabel: "Veredito de preço",
   accent: "#2854ec",

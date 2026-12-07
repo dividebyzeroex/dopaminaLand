@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: baseUrl, lastModified: now, changeFrequency: "daily", priority: 1 },
     { url: `${baseUrl}/datas`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     ...EVENTS.map(e => ({ url: `${baseUrl}/datas/${e.slug}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.8 })),
+    ...["/buscador-de-precos", "/historico-de-precos", "/desconto-real"].map(path => ({ url: `${baseUrl}${path}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.9 })),
     { url: `${baseUrl}/metodologia`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.5 },
     { url: `${baseUrl}/blog`, lastModified: CONTENT_UPDATED, changeFrequency: "weekly", priority: 0.6 },
     { url: `${baseUrl}/extensao`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.4 },

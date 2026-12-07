@@ -36,11 +36,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.dopaminado.com.br'),
   title: {
-    default: "Dopamina — histórico de preços: desconto de verdade ou maquiagem?",
+    default: "Dopamina: buscador de preços com histórico — o desconto é real?",
     template: "%s · Dopamina",
   },
   description:
-    "Veja o histórico de preços de qualquer produto e descubra se o desconto é real na Black Friday, no Natal, no Dia das Mães e em outras datas. Compare lojas antes de comprar.",
+    "Buscador de preços grátis com histórico: compare o menor preço entre lojas, veja quanto o produto costuma custar e descubra se o desconto é real ou maquiado antes de comprar.",
   keywords: [
     "dopamina",
     "black friday",
@@ -53,6 +53,10 @@ export const metadata: Metadata = {
     "sobrepreço",
     "histórico de preços",
     "dopaminado",
+    "buscador de preços",
+    "busca de preços",
+    "busca desconto",
+    "desconto real",
     "verificar preço",
     "comprar barato",
   ],
