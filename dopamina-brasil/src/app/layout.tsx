@@ -65,8 +65,14 @@ export const metadata: Metadata = {
     title: "Dopamina — desconto de verdade ou maquiagem?",
     description:
       "Histórico de preços e veredito honesto: descubra se o desconto é real antes de comprar.",
+    siteName: "Dopamina",
     locale: "pt_BR",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dopamina — desconto de verdade ou maquiagem?",
+    description: "Histórico de preços e veredito honesto: descubra se o desconto é real antes de comprar.",
   },
 };
 

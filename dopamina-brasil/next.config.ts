@@ -36,6 +36,10 @@ const nextConfig: NextConfig = {
       ...legacyRoutes.map(source => ({ source, destination: "/", permanent: true })),
       // A campanha de Black Friday virou uma das datas do calendário.
       { source: "/black-friday", destination: "/datas/black-friday", permanent: true },
+      // Os textos antigos do blog (neurociência do consumo) foram trocados por guias de preço.
+      { source: "/blog/o-que-e-dopamina", destination: "/blog/como-saber-se-um-desconto-e-real", permanent: true },
+      { source: "/blog/por-que-compras-online-ativam-seu-cerebro", destination: "/blog/desconto-maquiado-como-identificar", permanent: true },
+      { source: "/blog/consumismo-consciente-dopamina-sem-gastar", destination: "/blog/como-comparar-precos-entre-lojas", permanent: true },
     ];
   },
 };

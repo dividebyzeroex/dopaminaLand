@@ -2,6 +2,10 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import blogData from '@/data/blog-posts.json';
 import type { Metadata } from 'next';
+import studio from '@/components/studio.module.css';
+import SiteHeader from '@/components/price/SiteHeader';
+import SiteFooter from '@/components/price/SiteFooter';
+import { jsonLdString, ORGANIZATION_ID, SITE_URL, WEBSITE_ID } from '@/lib/seo';
 
 export async function generateStaticParams() {
   return blogData.posts.map((post) => ({ slug: post.slug }));
@@ -12,13 +16,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = blogData.posts.find((p) => p.slug === slug);
   if (!post) return {};
   return {
-    title: `${post.title} — Dopamina Brasil`,
+    title: post.title,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       title: post.title,
       description: post.excerpt,
       type: 'article',
       locale: 'pt_BR',
+      url: `/blog/${post.slug}`,
+      publishedTime: post.date,
+      modifiedTime: post.dateModified ?? post.date,
+      authors: ['Dopamina'],
+      tags: post.tags,
     },
     twitter: {
       card: 'summary_large_image',
@@ -85,10 +95,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   };
 
   return (
+    <main className={studio.shell}>
+    <div className={studio.wrap}>
+    <SiteHeader />
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-xs text-muted mb-8">
-        <Link href="/" className="hover:text-neon transition">Home</Link>
+        <Link href="/" className="hover:text-neon transition">Início</Link>
         <span>/</span>
         <Link href="/blog" className="hover:text-neon transition">Blog</Link>
         <span>/</span>
@@ -123,14 +136,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {/* CTA */}
       <div className="mt-12 rounded-2xl border border-neon/20 bg-surface p-8 text-center">
         <p className="text-foreground font-[var(--font-display)] text-xl font-black">
-          Quer sentir a dopamina de comprar sem gastar?
+          Confira o histórico de um produto agora
         </p>
-        <p className="mt-2 text-sm text-muted">O Dopaminado é o simulador de e-commerce onde tudo é grátis.</p>
+        <p className="mt-2 text-sm text-muted">Pesquise o produto e veja se o desconto de hoje é real. Grátis, sem cadastro e nenhum veredito pago.</p>
         <Link
           href="/"
           className="mt-4 inline-block rounded-full bg-neon px-8 py-3.5 text-sm font-extrabold text-background shadow-lg transition hover:bg-neon-light hover:scale-105 active:scale-95"
         >
-          Experimentar agora ⚡
+          Pesquisar um produto
         </Link>
       </div>
 
@@ -138,27 +151,46 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: jsonLdString({
             '@context': 'https://schema.org',
-            '@type': 'Article',
-            headline: post.title,
-            description: post.excerpt,
-            datePublished: post.date,
-            author: { '@type': 'Organization', name: 'Dopamina Brasil' },
-            publisher: {
-              '@type': 'Organization',
-              name: 'Dopamina Brasil',
-              url: 'https://dopaminado.com.br',
-            },
+            '@graph': [
+              {
+                '@type': 'BlogPosting',
+                '@id': `${SITE_URL}/blog/${post.slug}#article`,
+                mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${post.slug}` },
+                headline: post.title,
+                description: post.excerpt,
+                datePublished: post.date,
+                dateModified: post.dateModified ?? post.date,
+                inLanguage: 'pt-BR',
+                keywords: post.tags.join(', '),
+                author: { '@id': ORGANIZATION_ID },
+                publisher: { '@id': ORGANIZATION_ID },
+                isPartOf: { '@id': WEBSITE_ID },
+                image: `${SITE_URL}/opengraph-image.png`,
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Início', item: SITE_URL },
+                  { '@type': 'ListItem', position: 2, name: 'Guias', item: `${SITE_URL}/blog` },
+                  { '@type': 'ListItem', position: 3, name: post.title, item: `${SITE_URL}/blog/${post.slug}` },
+                ],
+              },
+            ],
           }),
         }}
       />
     </div>
+    <SiteFooter />
+    </div>
+    </main>
   );
 }
 
 function formatInline(text: string): string {
   return text
+    .replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2" class="text-neon underline underline-offset-2">$1</a>')
     .replace(/\*\*(.+?)\*\*/g, '<strong class="text-foreground font-bold">$1</strong>')
     .replace(/~~(.+?)~~/g, '<del>$1</del>')
     .replace(/\"(.+?)\"/g, '&ldquo;$1&rdquo;');

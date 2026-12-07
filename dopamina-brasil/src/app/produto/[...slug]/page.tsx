@@ -23,6 +23,7 @@ import { isSafeProductPath } from "@/lib/buscape";
 import { decisionOf, MIN_DAYS, VERDICT_RULES } from "@/lib/price-verdict";
 import { brl, dateTime, shortDate, signedPct } from "@/lib/format";
 import { activeEvent, EVERGREEN } from "@/lib/events";
+import { jsonLdString, ORGANIZATION_ID, WEBSITE_ID } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string[] }> };
 
@@ -84,9 +85,15 @@ export default async function ProductPage({ params }: Props) {
   const stores = [...byStore.values()].sort((a, b) => a.offer.price - b.offer.price);
   const best = stores[0]?.offer;
 
+  const pageUrl = `${SITE}/produto/${product.path}`;
+  const productId = `${pageUrl}#product`;
+  // O preço vale na hora da consulta; indicamos a validade de um dia, como os preços mudam.
+  const priceValidUntil = new Date(new Date(product.checkedAt).getTime() + 86400000).toISOString().slice(0, 10);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": productId,
+    url: pageUrl,
     name: product.name,
     image: product.image ? [product.image] : undefined,
     description: product.description ?? undefined,
@@ -94,11 +101,28 @@ export default async function ProductPage({ params }: Props) {
     offers: product.bestPrice ? {
       "@type": "AggregateOffer",
       priceCurrency: "BRL",
+      priceValidUntil,
+      url: pageUrl,
       availability: "https://schema.org/InStock",
       lowPrice: product.bestPrice,
       highPrice: product.offers.at(-1)?.price ?? product.bestPrice,
       offerCount: product.offerCount ?? product.offers.length,
     } : undefined,
+  };
+
+  // A página como documento: data da última consulta e vínculo com o site, úteis para quem cita o dado.
+  const webPage = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: `${product.name}: histórico de preço e se vale comprar`,
+    description: `${verdict.label}: ${verdict.headline}`,
+    inLanguage: "pt-BR",
+    dateModified: product.checkedAt,
+    isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    about: { "@id": productId },
   };
 
   const breadcrumbs = {
@@ -112,8 +136,9 @@ export default async function ProductPage({ params }: Props) {
   };
 
   return <main className={`${studio.shell} ${styles.withBar}`}>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(webPage) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbs) }} />
     <div className={studio.wrap}>
       <SiteHeader />
       <TrackOnce event="product_view" product={product.name} price={product.bestPrice} metadata={{
